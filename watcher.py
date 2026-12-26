@@ -10,9 +10,6 @@ import requests
 
 # Movie title keyword (case-insensitive) -> None (any date) or "YYYY-MM-DD" (only that date).
 TARGETS = {
-    "dune": None,
-    "sunrise on the reaping": None,
-    "wildwood": "2026-11-08",
     "avengers: doomsday": None,
 }
 
@@ -21,9 +18,7 @@ BRAND = None   # e.g. "IMAX"
 VENUE = None   # e.g. "Jewel"
 
 # Scan start for undated targets that aren't in Shaw's coming-soon list (else: today).
-FALLBACK_START = {
-    "sunrise on the reaping": "2026-11-19",
-}
+FALLBACK_START = {}
 
 DAYS_TO_SCAN = 14   # for undated targets: days to check from the scan start
 PREVIEW_DAYS = 3    # start this many days before a coming-soon release date

@@ -9,6 +9,10 @@ concurrency:
   group: watch
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write  # keepalive step below
+
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -41,3 +45,11 @@ jobs:
         with:
           path: seen.json
           key: seen-${{ github.run_id }}
+
+      # GitHub disables scheduled workflows after 60 days without repo activity.
+      # Re-enabling via the API resets that timer, so no keepalive commits are needed.
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
