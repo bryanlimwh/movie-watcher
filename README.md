@@ -27,5 +27,5 @@ Keywords match anywhere in the title, ignoring case. For targets with no date, t
 ## Notes
 
 - Repeat alerts are prevented by `seen.json` (performance IDs plus coming-soon entries), which is kept between runs with `actions/cache`. To get every alert again, delete the `seen-*` caches under Actions → Caches.
-- GitHub can delay scheduled runs. It also turns off scheduled workflows after 60 days with no repo activity; the "Keep schedule alive" step re-enables the workflow through the API on each scheduled run, so no keepalive commits are needed.
+- GitHub can delay scheduled runs. It also turns off scheduled workflows after 60 days with no repo activity; the "Keep schedule alive" step re-enables the workflow through the API on every run, so no keepalive commits are needed.
 - Run locally: `pip install -r requirements.txt && TELEGRAM_TOKEN=... TELEGRAM_CHAT_ID=... python watcher.py`

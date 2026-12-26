@@ -49,7 +49,6 @@ jobs:
       # GitHub disables scheduled workflows after 60 days without repo activity.
       # Re-enabling via the API resets that timer, so no keepalive commits are needed.
       - name: Keep schedule alive
-        if: github.event_name == 'schedule'
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
